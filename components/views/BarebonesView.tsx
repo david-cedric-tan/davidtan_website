@@ -14,8 +14,26 @@ const NAV = [
   { id: "contact", label: "Contact" },
 ];
 
+// A photo or certificate pinned beside a journey story, shown as a print
+// like the hero photo. Put files in public/img/album/. `src` is the picture
+// shown on the card; `href` (optional) is what opens on click, such as a
+// certificate PDF. `meta` is the small line on the right of the caption.
+type AlbumItem = { src: string; caption: string; meta?: string; href?: string };
+
 // `size` is the column width on desktop, `max` the artwork width on mobile.
-export const STOPS = [
+// `album` lists the prints shown to the right of the story when it opens.
+export const STOPS: {
+  image: string;
+  name: string;
+  role: string;
+  date: string;
+  size: string;
+  max: string;
+  meta: string;
+  title: string;
+  body: string;
+  album?: AlbumItem[];
+}[] = [
   {
     image: "usyd",
     name: "University of Sydney",
@@ -86,6 +104,11 @@ const PROJECTS = [
       "When I apply for a role, I want to know which résumé I sent, where the application stands and what I need to do next. I built a tracker to keep those details together.",
       "I linked applications to their documents in PostgreSQL and added role-based access and a ticketing system. I used Claude Code to help me test and refine the app.",
     ],
+    link: {
+      href: "https://mycareertracker.app/",
+      label: "Open app",
+      logo: "/img/home/career-tracker.png",
+    },
   },
   {
     name: "PDF processing on AWS",
@@ -889,6 +912,7 @@ function Journey() {
           </Fragment>
         ))}
       </p>
+      <Album items={open.album} />
     </article>
   );
 
@@ -992,6 +1016,150 @@ function CopyEmail() {
   );
 }
 
+// Certifications & awards. Put badge images and certificate PDFs in
+// public/img/certs/. `image` is the badge or a screenshot of the
+// certificate (without one, `mark` shows on a coloured tile); `href` is
+// what opens on click, such as the PDF or a Credly link.
+const CERTS: {
+  name: string;
+  issuer: string;
+  mark: string;
+  image?: string;
+  href?: string;
+}[] = [
+  { name: "AWS Certified Cloud Practitioner", issuer: "AMAZON WEB SERVICES", mark: "AWS" },
+  { name: "AWS Academy Graduate – Cloud Architecting", issuer: "AWS ACADEMY", mark: "AWS" },
+  { name: "AWS Academy Graduate – Cloud Foundations", issuer: "AWS ACADEMY", mark: "AWS" },
+  { name: "IBM Experience Day Prize", issuer: "ENACTUS USYD", mark: "IBM" },
+  { name: "EY-Enactus Mentorship Program", issuer: "EY · 2024", mark: "EY" },
+];
+
+// The prints beside an open journey story, fanned like photos on a desk.
+// Hovering one straightens it and brings it forward. With no items, a
+// dashed "add a photo" card shows while running locally only.
+function Album({ items }: { items?: AlbumItem[] }) {
+  if (!items?.length) {
+    if (process.env.NODE_ENV !== "development") return null;
+    return (
+      <aside className="album" aria-hidden="true">
+        <div className="album-empty">
+          Add photos or certificates to this stop&rsquo;s <code>album</code> in
+          STOPS (files go in public/img/album/)
+        </div>
+      </aside>
+    );
+  }
+  return (
+    <aside className="album" aria-label="Photos and certificates">
+      {items.map((item, i) => {
+        const card = (
+          <>
+            <img src={item.src} alt={item.caption} loading="lazy" />
+            <figcaption>
+              <strong>{item.caption}</strong>
+              {item.meta && (
+                <span className="photo-meta">
+                  <i />
+                  {item.meta}
+                </span>
+              )}
+            </figcaption>
+          </>
+        );
+        return (
+          <figure
+            key={item.src}
+            className="print album-print"
+            style={{ "--i": i } as React.CSSProperties}
+          >
+            {item.href ? (
+              <a href={item.href} target="_blank" rel="noreferrer">
+                {card}
+                {item.href.endsWith(".pdf") && <span className="pdf-tag">PDF</span>}
+              </a>
+            ) : (
+              card
+            )}
+          </figure>
+        );
+      })}
+    </aside>
+  );
+}
+
+// One résumé entry: organisation and place on the first line, role and
+// dates on the second, bullet points underneath. `inline` puts the role
+// beside the organisation on one line (used for extracurriculars).
+function CvEntry({
+  org,
+  place,
+  role,
+  dates,
+  inline,
+  children,
+}: {
+  org: string;
+  place?: string;
+  role: string;
+  dates: string;
+  inline?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="cv-entry">
+      {inline ? (
+        <div className="cv-row">
+          <span>
+            <b>{org}</b> – <i>{role}</i>
+          </span>
+          <span>{dates}</span>
+        </div>
+      ) : (
+        <>
+          <div className="cv-row">
+            <b>{org}</b>
+            <b>{place}</b>
+          </div>
+          <div className="cv-row">
+            <i>{role}</i>
+            <span>{dates}</span>
+          </div>
+        </>
+      )}
+      <ul>{children}</ul>
+    </div>
+  );
+}
+
+const CV_PROJECTS = [
+  {
+    name: "Distributed E-Commerce System",
+    stack: "Java, Spring Boot, RabbitMQ",
+    points: [
+      "Built the asynchronous messaging layer between Store, Bank, DeliveryCo and EmailService microservices",
+      "Implemented a transactional outbox and idempotent consumers for reliable order-to-delivery messaging under partial failure",
+    ],
+  },
+  {
+    name: "Career Application Tracker",
+    href: "https://mycareertracker.app/",
+    stack: "Django, PostgreSQL, Claude Code",
+    points: [
+      "Designed a career-tracking app with relational data modelling, file management, role-based access and an IT support ticketing system",
+      "Used Claude Code for AI-assisted development, iterative testing and refinement; exposed the application via Cloudflare Tunnel",
+    ],
+  },
+  {
+    name: "Cloud-Based PDF Processing Platform",
+    href: "https://github.com/david-cedric-tan/Cloud-pdf-project",
+    stack: "AWS, Python Flask",
+    points: [
+      "Implemented AWS infrastructure using EC2, S3, RDS, ALB and Auto Scaling Groups to deploy a scalable PDF processing platform",
+      "Utilised CloudWatch to monitor CPU utilisation and implemented Security Groups to enforce least-privilege network access",
+    ],
+  },
+];
+
 function Resume({ dialog }: { dialog: React.RefObject<HTMLDialogElement> }) {
   const close = () => dialog.current?.close();
 
@@ -1010,76 +1178,184 @@ function Resume({ dialog }: { dialog: React.RefObject<HTMLDialogElement> }) {
       </div>
       <div className="cv">
         <h2 id="cvname">David Cedric Chan Tan</h2>
-        <p>
-          Sydney, Australia · <a href={`mailto:${EMAIL}`}>{EMAIL}</a> ·{" "}
-          <a href={LINKEDIN}>LinkedIn</a> · <a href={GITHUB}>GitHub</a>
+        <p className="cv-contact">
+          Sydney, Australia | <a href={`mailto:${EMAIL}`}>{EMAIL}</a> |{" "}
+          <a href={LINKEDIN}>LinkedIn</a> | <a href={GITHUB}>GitHub</a>
         </p>
+        <p className="cv-summary">
+          Fifth-year Software Development and Finance student at the University
+          of Sydney with experience across technology consulting, data
+          transformation, enterprise systems and retail sales. I enjoy using
+          data and technology to solve practical business problems and am
+          particularly interested in business analytics, process optimisation
+          and data-driven decision-making. Outside of university, I enjoy
+          building tools to automate daily tasks, photography and team sports.
+        </p>
+
         <h3>Education</h3>
-        <p>
-          <time>Aug 2022 – Nov 2027 (expected)</time>
-          <b>University of Sydney</b>
-          <br />
-          Bachelor of Advanced Computing and Bachelor of Commerce
-          <br />
-          Majors in Software Development and Finance
-        </p>
-        <h3>Experience</h3>
-        <p>
-          <time>Nov – Dec 2026</time>
-          <b>Deloitte Australia · Emerging ERP Vacationer</b>
-          <br />
-          Worked on two ERP proposals and project timelines. Consolidated
-          dual-write field mappings in Excel and demonstrated invoicing and
-          payment workflows in Dynamics 365 Finance &amp; Operations.
-        </p>
-        <p>
-          <time>Jan – Feb 2026</time>
-          <b>PwC Philippines · Digital Solutions Development Intern</b>
-          <br />
-          Converted over 90 Microsoft Access payroll queries to T-SQL for SQL
-          Server. Tested date conversions, null handling and conditional logic,
-          and documented field mappings across five payroll tables.
-        </p>
-        <p>
-          <time>Aug – Nov 2025</time>
-          <b>BIOTech Futures · Backend Software Engineer</b>
-          <br />
-          Led PostgreSQL schema design for a six-person university capstone
-          team. Built Django REST APIs and role-based access, integrated Azure
-          Blob Storage and helped raise backend test coverage from about 25% to
-          72%.
-        </p>
-        <p>
-          <time>Jul 2023 – Jul 2024</time>
-          <b>JB Hi-Fi · Retail Salesperson</b>
-          <br />
-          Recommended technology across eight product categories at World Square,
-          Sydney. Exceeded monthly KPIs and achieved weekly sales of up to AUD
-          30,000 during the holiday season.
-        </p>
-        <h3>Projects and activities</h3>
-        <p>
-          <b>Career Tracker</b> · Built a Django and PostgreSQL app for
-          applications, documents and support tickets.
-          <br />
-          <b>PDF processing</b> · Deployed a Flask platform on AWS with EC2, S3,
-          RDS, load balancing and Auto Scaling.
-          <br />
-          <b>OpenxAI</b> · Co-designed Mood Messenger for a hackathon.
-          <br />
-          <b>Enactus USYD</b> · Contributed to two sustainability start-ups as an
-          R&amp;D engineer.
-        </p>
-        <h3>Skills and certifications</h3>
-        <p>
-          Python, Java, SQL, R, Django, PostgreSQL, Git, Postman, Jira, AWS and
-          Azure
-          <br />
-          AWS Certified Cloud Practitioner · AWS Academy Cloud Architecting and
-          Cloud Foundations
-          <br />
-          English, Mandarin Chinese and Tagalog
-        </p>
+        <CvEntry
+          org="University of Sydney"
+          place="Sydney, Australia"
+          role="Bachelor of Advanced Computing and Bachelor of Commerce (Majors in Software Development and Finance)"
+          dates="Aug 2022 – Nov 2027"
+        >
+          <li>
+            Relevant coursework: Usability and Security, Software Development
+            Capstone Project (DI), Data and Information Management (DI),
+            Analysis and Design of Web Information Systems (DI), AWS Cloud
+            Computing (HD)
+          </li>
+        </CvEntry>
+
+        <h3>Work experience</h3>
+        <CvEntry
+          org="Deloitte Australia"
+          place="Sydney, Australia"
+          role="Technology & Transformation Vacationer – Emerging ERP (Dynamics 365 Finance & Operations Team)"
+          dates="Nov 2026 – Dec 2026"
+        >
+          <li>
+            Collaborated with cross-functional teams on <b>two ERP proposals</b>,
+            developing pitch decks (MS PowerPoint) and project timelines
+          </li>
+          <li>
+            Consolidated <b>dual-write field mappings</b> between Dynamics 365
+            Customer Engagement (CE) and Finance &amp; Operations (F&amp;O) using
+            MS Excel
+          </li>
+          <li>
+            Completed hands-on tasks in Dynamics 365 F&amp;O, including free text
+            invoicing, remittance processing and customer payment journals
+          </li>
+          <li>
+            Led the monthly team meeting, organising interactive activities and
+            coordinating with senior team members
+          </li>
+        </CvEntry>
+        <CvEntry
+          org="PwC Philippines (Isla Lipana & Co.)"
+          place="Makati, Philippines"
+          role="Digital Solutions Development Intern"
+          dates="Jan 2026 – Feb 2026"
+        >
+          <li>
+            Translated <b>90+ MS Access queries</b> handling Workday-extracted HR
+            payroll data into <b>T-SQL</b>, adapting date conversions, NULL
+            handling and conditional business logic for SQL Server
+          </li>
+          <li>
+            Collaborated with team members to test and validate translated
+            queries, resolving issues identified during testing and documenting
+            field mappings across <b>5 payroll tables</b> using MS Excel
+          </li>
+        </CvEntry>
+        <CvEntry
+          org="BIOTech Futures (Client Project – Software Engineering Capstone)"
+          place="University of Sydney, Australia"
+          role="Backend Software Engineer"
+          dates="Aug 2025 – Nov 2025"
+        >
+          <li>
+            Led the <b>PostgreSQL database schema design and refinement</b>{" "}
+            within a <b>6-person development team</b>, collaborating on its
+            integration with Django ORM to support roles, groups, events,
+            resources and audit logging
+          </li>
+          <li>
+            Built <b>RESTful APIs</b> and <b>role-based access control</b> using
+            Django REST Framework, CRUD operations and Azure Blob Storage
+            integration
+          </li>
+          <li>
+            Led backend testing using <b>Postman</b>, increasing test coverage
+            from <b>~25% to ~72%</b>, and supporting demos and client
+            presentations
+          </li>
+        </CvEntry>
+        <CvEntry
+          org="JB Hi-Fi Limited"
+          place="World Square, Sydney, Australia"
+          role="Retail Salesperson"
+          dates="Jul 2023 – Jul 2024"
+        >
+          <li>
+            Engaged with a diverse customer base to understand individual needs,
+            recommending tailored technology solutions across 8 product
+            categories
+          </li>
+          <li>
+            Built strong relationships with customers while{" "}
+            <b>exceeding weekly sales targets (up to AUD 30,000)</b> and monthly
+            KPIs
+          </li>
+        </CvEntry>
+
+        <h3>Extracurriculars</h3>
+        <CvEntry
+          org="OpenxAI Hack Node Australia"
+          role="Hackathon Member"
+          dates="Aug 2025 – Sep 2025"
+          inline
+        >
+          <li>
+            Co-designed{" "}
+            <a href="https://github.com/edbertswd/openxai">Mood Messenger</a>, a
+            social networking platform using emotion detection and gamified
+            virtual economies to address miscommunication
+          </li>
+        </CvEntry>
+        <CvEntry
+          org="Enactus University of Sydney"
+          role="Research & Development Engineer"
+          dates="Aug 2023 – Jul 2025"
+          inline
+        >
+          <li>
+            Contributed to developing 2 sustainability start-ups, received the{" "}
+            <b>IBM Experience Day Prize</b>. Joined the{" "}
+            <b>2024 EY-Enactus Mentorship Program</b>
+          </li>
+        </CvEntry>
+
+        <h3>Skills</h3>
+        <div className="cv-cols">
+          <p>
+            <b>Technical:</b> Python, Java, SQL, Microsoft Excel (Pivot Tables,
+            VLOOKUP, charts), Django, PostgreSQL, Spring Boot
+            <br />
+            <b>Tools &amp; methods:</b> Dynamics 365 F&amp;O, Git, Jira, Postman,
+            RabbitMQ, Agile
+          </p>
+          <p>
+            <b>Certifications:</b> AWS Certified Cloud Practitioner, AWS Academy
+            Graduate – Cloud Architecting and Foundations
+            <br />
+            <b>Languages:</b> English, Mandarin Chinese and Tagalog
+          </p>
+        </div>
+
+        <h3>Projects</h3>
+        <div className="cv-cols">
+          {CV_PROJECTS.map((project) => (
+            <div key={project.name} className="cv-proj">
+              <p className="cv-project">
+                {project.href ? (
+                  <a href={project.href}>
+                    <b>{project.name}</b>
+                  </a>
+                ) : (
+                  <b>{project.name}</b>
+                )}{" "}
+                | <i>{project.stack}</i>
+              </p>
+              <ul>
+                {project.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
       </div>
     </dialog>
   );
@@ -1203,14 +1479,18 @@ export function BarebonesView() {
             <div>
               <p className="meta">SYDNEY, AUSTRALIA</p>
               <h1 id="greeting">
-                Hiya, I’m <em>David!</em>
+                Heyyy, I’m <em>David!</em>
               </h1>
               {/* the highlighted phrases get a marker sweep on hover */}
               <p className="intro">
-                I study <span className="hl">Software Development and Finance</span> at the
-                University of Sydney. I like building <span className="hl">little tools</span>,
-                following <span className="hl">markets</span> and playing{" "}
-                <span className="hl">guitar</span>.
+                I&rsquo;m a fifth-year{" "}
+                <span className="hl">Software Development and Finance</span> student at
+                the University of Sydney, with experience across{" "}
+                <span className="hl">technology consulting</span>, data transformation
+                and enterprise systems. Outside uni, I build{" "}
+                <span className="hl">tools that make my daily tasks easier to manage</span>,
+                and I love <span className="hl">photography</span> and playing{" "}
+                <span className="hl">team sports</span>.
               </p>
               <div className="links">
                 <button
@@ -1255,13 +1535,60 @@ export function BarebonesView() {
                     ))}
                     {project.link && (
                       <a className="inline" href={project.link.href}>
-                        <Icon name="github" /> {project.link.label}
+                        {"logo" in project.link ? (
+                          <img className="link-logo" src={project.link.logo} alt="" />
+                        ) : (
+                          <Icon name="github" />
+                        )}{" "}
+                        {project.link.label}
                       </a>
                     )}
                   </div>
                 </details>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section className="section" id="certifications">
+          <div className="wrap columns">
+            <div>
+              <h2>
+                Certifications &amp; <em>awards</em>
+              </h2>
+            </div>
+            <ul className="certs">
+              {CERTS.map((cert) => {
+                const body = (
+                  <>
+                    <div className="cert-art">
+                      {cert.image ? (
+                        <img src={cert.image} alt="" loading="lazy" />
+                      ) : (
+                        <span>{cert.mark}</span>
+                      )}
+                    </div>
+                    <strong>{cert.name}</strong>
+                    <span className="photo-meta">
+                      <i />
+                      {cert.issuer}
+                    </span>
+                    {cert.href?.endsWith(".pdf") && <span className="pdf-tag">PDF</span>}
+                  </>
+                );
+                return (
+                  <li key={cert.name} className="cert">
+                    {cert.href ? (
+                      <a href={cert.href} target="_blank" rel="noreferrer">
+                        {body}
+                      </a>
+                    ) : (
+                      body
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </section>
 
