@@ -9,12 +9,12 @@ export default function Home() {
   const { viewMode } = useStore();
 
   return (
-    <div className="relative w-full h-screen">
+    <div className="relative w-full min-h-screen">
       {viewMode === "3d" ? <View3D /> : <BarebonesView />}
       {/* Toggle stays mounted across view switches so animations always play.
           stopPropagation prevents clicks from leaking into the 3D canvas. */}
       <div
-        className="fixed top-[10px] right-[10px] z-50"
+        className="court-toggle"
         onPointerDown={(e) => e.stopPropagation()}
         onPointerUp={(e) => e.stopPropagation()}
         onPointerMove={(e) => e.stopPropagation()}

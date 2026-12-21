@@ -1,7 +1,8 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Github, Linkedin, Mail, Music, Code, User } from "lucide-react";
+import { X, Github, Linkedin, Mail, Music, Code, User, MapPin } from "lucide-react";
+import { STOPS } from "@/components/views/BarebonesView";
 import { useStore } from "@/store/useStore";
 
 export function InfoPanel() {
@@ -51,6 +52,32 @@ export function InfoPanel() {
             </div>
           </div>
         </div>
+      ),
+    },
+    // Same landmarks and wording as the 2D page's "My journey"
+    journey: {
+      title: "My Journey",
+      icon: <MapPin className="w-6 h-6" />,
+      content: (
+        <ol className="space-y-4">
+          {STOPS.map((stop) => (
+            <li
+              key={stop.image}
+              className="flex items-center gap-4 p-3 rounded-lg border border-david-gray/20 bg-david-dark/40"
+            >
+              <img
+                src={`/img/home/${stop.image}-day.png`}
+                alt=""
+                className="w-16 h-16 object-contain shrink-0"
+              />
+              <div>
+                <h4 className="font-semibold text-white">{stop.name}</h4>
+                <p className="text-sm text-david-gray">{stop.role}</p>
+                <p className="text-xs text-david-teal font-mono">{stop.date}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       ),
     },
     projects: {
@@ -186,7 +213,7 @@ export function InfoPanel() {
         animate={{ opacity: 1, x: 0 }}
         exit={{ opacity: 0, x: 300 }}
         transition={{ duration: 0.3, ease: "easeInOut" }}
-        className="fixed top-0 right-0 h-full w-96 bg-david-dark/95 backdrop-blur-lg border-l border-david-gray/20 z-50 overflow-y-auto"
+        className="panel3d fixed right-0 w-96 max-w-full z-50 overflow-y-auto"
       >
         <div className="p-6">
           {/* Header */}

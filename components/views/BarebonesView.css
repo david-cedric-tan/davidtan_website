@@ -1,0 +1,1450 @@
+:root {
+  --paper: #f6f1e6;
+  --ink: #38151a;
+  --wine: #942e45;
+  --rule: #d5c7b8;
+  --soft: #72504d;
+  --face: Baskerville,'Baskerville Old Face','Times New Roman',serif;
+  --code: Menlo,Consolas,monospace;
+  --bar: 84px;
+}
+
+/* Page-level rules apply only while this view is mounted, not in 3D. */
+html:has(.site) {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--bar);
+}
+
+body:has(.site) {
+  background: var(--paper);
+}
+
+:root[data-theme=night] {
+  --paper: #561525;
+  --ink: #f6f1e6;
+  --wine: #ffc6ad;
+  --soft: #e8c9bd;
+  --rule: #90535e;
+}
+
+:root[data-theme=night]:has(.site) {
+  color-scheme: dark;
+}
+
+.site * {
+  box-sizing: border-box;
+}
+
+/* globals.css transitions everything; this page opts in per element. */
+html:has(.site),
+body:has(.site),
+.site,
+.site * {
+  transition: none;
+}
+
+.site,
+.site h1,
+.site h2,
+.site h3,
+.site p,
+.site figure {
+  margin: 0;
+}
+
+.site {
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.55 'Helvetica Neue',Arial,sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.site button,
+.site a {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+
+.site button {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+.site button:focus-visible,
+.site a:focus-visible,
+.site summary:focus-visible {
+  outline: 3px solid var(--wine);
+  outline-offset: 5px;
+  border-radius: 3px;
+}
+
+.site a:hover,
+.site button:hover,
+.site summary:hover {
+  color: var(--wine);
+}
+
+.site ::selection {
+  color: var(--paper);
+  background: var(--wine);
+}
+
+.site .wrap {
+  width: min(89.3%,1080px);
+  margin: auto;
+}
+
+.site header {
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  border-bottom: 1px solid var(--rule);
+}
+
+.site .top {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: calc(var(--bar) - 1px);
+}
+
+.site .brand {
+  font: bold 28px/1 var(--face);
+  letter-spacing: -.6px;
+}
+
+.site nav,
+.site .links,
+.site .inline,
+.site footer .wrap,
+.site .pair {
+  display: flex;
+  align-items: center;
+}
+
+.site nav {
+  gap: clamp(24px,3.75vw,46px);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.site nav a {
+  position: relative;
+  padding: 10px 0;
+}
+
+.site nav a:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 5px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transition: .2s;
+}
+
+.site nav a[aria-current],
+.site nav a:hover {
+  color: var(--wine);
+}
+
+.site nav a[aria-current]:after,
+.site nav a:hover:after {
+  transform: scaleX(1);
+}
+
+.site #home {
+  border-bottom: 1px solid var(--rule);
+}
+
+.site .frame {
+  border-inline: 1px solid var(--rule);
+  width: min(92.85%,1124px);
+  margin: auto;
+  position: relative;
+  display: grid;
+  grid-template-columns: 49% 45%;
+  justify-content: space-between;
+  padding: clamp(40px,5.18vw,67px) min(3.4vw,42px) clamp(38px,4.8vw,60px);
+  align-items: center;
+}
+
+.site .frame:before,
+.site .frame:after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  height: 8px;
+  background: radial-gradient(circle closest-side,var(--rule) 95%,transparent) left/8px 8px no-repeat,radial-gradient(circle closest-side,var(--rule) 95%,transparent) right/8px 8px no-repeat;
+}
+
+.site .frame:before {
+  top: -4px;
+}
+
+.site .frame:after {
+  bottom: -4px;
+}
+
+.site h1,
+.site h2,
+.site h3 {
+  font: 400 1em/1.08 var(--face);
+  letter-spacing: -.025em;
+}
+
+.site h1 {
+  font-size: clamp(44px,6vw,74px);
+  margin: 17px 0 26px;
+  white-space: nowrap;
+}
+
+.site em,
+.site .meta,
+.site time,
+.site figcaption {
+  color: var(--wine);
+}
+
+.site .meta,
+.site time {
+  font: 13px/1.5 var(--code);
+}
+
+.site .intro {
+  font-size: clamp(16px,1.69vw,20px);
+  max-width: 23.3em;
+  letter-spacing: -.015em;
+  line-height: 1.58;
+  text-wrap: pretty;
+}
+
+.site .links {
+  gap: clamp(18px,2.35vw,30px);
+  margin-top: 34px;
+  flex-wrap: wrap;
+}
+
+.site .inline {
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  min-height: 43px;
+}
+
+.site .ico {
+  height: 19px;
+  width: 19px;
+  fill: currentColor;
+  flex: none;
+}
+
+.site .primary {
+  padding: 0 22px;
+  border-radius: 4px;
+  color: var(--paper);
+  background: var(--ink);
+}
+
+.site .primary:hover {
+  background: var(--wine);
+  color: var(--paper);
+}
+
+/* the hero photo as a white print with a watermark strip */
+.site figure.print {
+  background: #fff;
+  padding: 10px 10px 0;
+  border-radius: 3px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 10px 30px -12px rgba(0,0,0,.25);
+}
+
+.site figure.print img {
+  border-radius: 0;
+}
+
+.site figure.print figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 14px 6px 15px;
+  font: 600 15px/1.2 'Helvetica Neue',Arial,sans-serif;
+  color: #111;
+}
+
+.site .photo-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 500 11.5px/1 'Helvetica Neue',Arial,sans-serif;
+  letter-spacing: .04em;
+  white-space: pre;
+  color: #222;
+}
+
+.site .photo-meta i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f08a32;
+}
+
+/* local-only thumbnails for comparing hero photos */
+.site .photo-picker {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.site .photo-picker button {
+  position: relative;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  background: none;
+  cursor: pointer;
+}
+
+.site .photo-picker button[aria-pressed=true] {
+  border-color: var(--wine);
+}
+
+.site .photo-picker img {
+  width: 56px;
+  height: 56px;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+
+.site .photo-picker span {
+  position: absolute;
+  right: 3px;
+  bottom: 2px;
+  font: 700 11px/1 'Helvetica Neue',Arial,sans-serif;
+  color: #fff;
+  text-shadow: 0 0 3px #000;
+}
+
+.site figure img {
+  display: block;
+  aspect-ratio: 3/2;
+  width: 100%;
+  object-fit: cover;
+  object-position: center 50%;
+  border-radius: 3px;
+}
+
+.site figcaption {
+  font: italic 15px var(--face);
+  margin-top: 9px;
+}
+
+.site h2 {
+  font-size: clamp(40px,4.4vw,54px);
+}
+
+.site #journey {
+  position: relative;
+  padding-top: clamp(40px,5vw,64px);
+  padding-bottom: 44px;
+}
+
+.site #journey h2 {
+  margin-bottom: clamp(48px,6vw,40px);
+}
+/* Equal visible gaps. Column widths follow the silhouettes, including the transparent edges of the PwC image. */
+
+.site .road {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  position: relative;
+  padding-inline: 8%;
+  margin-bottom: 122px;
+  padding-bottom: 0;
+}
+
+.site .road:after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--wine);
+}
+
+.site .stop {
+  position: relative;
+  width: var(--size);
+  display: block;
+  text-align: center;
+  /* gap between the buildings and the road */
+  padding-bottom: 14px;
+}
+
+@media (min-width:761px) {
+  .site #stop2 {
+    margin-left: -.42%;
+    margin-right: -1.05%;
+  }
+  .site #stop2 .info,
+  .site #stop2:after {
+    left: 47%;
+  }
+}
+
+.site .art {
+  position: relative;
+  display: block;
+  transition: transform .22s;
+}
+
+.site .art img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.site .art img+img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+[data-theme=night] .site .art img:first-child {
+  opacity: 0;
+}
+
+[data-theme=night] .site .art img+img {
+  opacity: 1;
+}
+
+.site .stop:after {
+  content: '';
+  position: absolute;
+  /* centred on the road; the size includes the border (border-box) */
+  bottom: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 18px;
+  background: #fff;
+  border: 4px solid var(--wine);
+  border-radius: 100%;
+  z-index: 1;
+}
+
+.site .stop:is(:hover,:focus-visible,[aria-expanded=true]) .art {
+  transform: translateY(-5px);
+}
+
+.site .stop:is(:hover,:focus-visible,[aria-expanded=true]):after {
+  background: var(--wine);
+  box-shadow: 0 0 0 4px var(--paper);
+}
+
+.site .info {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 22px 0 3px;
+  display: grid;
+  gap: 4px;
+  white-space: nowrap;
+  line-height: 1.5;
+  font-size: 15px;
+}
+
+.site .info strong {
+  font-size: clamp(16px,1.7vw,20px);
+  letter-spacing: -.02em;
+  font-weight: 600;
+}
+
+.site .hint {
+  color: var(--soft);
+  font: italic 17px var(--face);
+  text-align: center;
+  margin-top: clamp(24px,3vw,34px);
+}
+
+.site .story {
+  position: relative;
+  margin-top: 24px;
+  border-left: 2px solid var(--wine);
+  padding: 4px 50px 4px 24px;
+}
+
+.site .story h3 {
+  font-size: 29px;
+  margin: 8px 0 12px;
+}
+
+.site .story p {
+  max-width: 70ch;
+}
+
+.site .close {
+  position: absolute;
+  right: 8px;
+  top: 0;
+  font-size: 28px;
+  line-height: 36px;
+  width: 36px;
+}
+
+.site .section {
+  border-block-start: 1px solid var(--rule);
+  padding-block: clamp(44px,6vw,84px);
+}
+
+.site .columns {
+  display: grid;
+  grid-template-columns: 31% 1fr;
+  gap: 5%;
+}
+
+.site .columns h2 {
+  margin-bottom: 20px;
+}
+
+.site details {
+  border-top: 1px solid var(--rule);
+}
+
+.site details:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.site summary {
+  cursor: pointer;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 32px 1fr 28px;
+  align-items: center;
+  gap: 10px;
+  padding: 23px 0;
+}
+
+.site summary::-webkit-details-marker {
+  display: none;
+}
+
+.site summary strong {
+  font: normal clamp(23px,2.5vw,32px)/1.18 var(--face);
+}
+
+.site summary small {
+  display: block;
+  font: 14px/1.55 'Helvetica Neue',Arial,sans-serif;
+  color: var(--soft);
+  margin-top: 5px;
+}
+
+.site summary:after {
+  content: '+';
+  font: 26px/1 var(--face);
+  text-align: right;
+  color: var(--wine);
+}
+
+.site details[open] summary:after {
+  content: '−';
+}
+
+.site .description {
+  padding: 0 20px 25px 42px;
+}
+
+.site .description p+p {
+  margin-top: 10px;
+}
+
+.site .description .inline {
+  width: fit-content;
+  color: var(--wine);
+  margin-top: 10px;
+}
+
+.site #contact {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.site #contact a:hover,
+.site #contact button:hover {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.site #contact :focus-visible {
+  outline-color: currentColor;
+}
+
+.site .pair {
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.site .email {
+  font: clamp(20px,2.7vw,34px)/1.3 var(--face);
+  overflow-wrap: anywhere;
+}
+
+.site #copy {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.site #contact .links {
+  margin-top: 14px;
+}
+
+.site footer .wrap {
+  justify-content: space-between;
+  padding-block: 24px;
+  font-size: 14px;
+}
+
+.site dialog {
+  margin: auto;
+  width: min(740px,94vw);
+  max-height: 90dvh;
+  color: var(--ink);
+  background: var(--paper);
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+
+.site dialog::backdrop {
+  background: #1e0a11ab;
+}
+
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+.site .tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  border-bottom: 1px solid var(--rule);
+  padding: 12px 6%;
+  font-size: 15px;
+}
+
+.site .cv {
+  padding: 5% 6%;
+  font-size: 15px;
+}
+
+.site .cv h2 {
+  font-size: 36px;
+  margin-bottom: 6px;
+}
+
+.site .cv h3 {
+  margin: 22px 0 9px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--wine);
+  font-size: 24px;
+  padding-bottom: 4px;
+}
+
+.site .cv p {
+  margin-bottom: 12px;
+}
+
+.site .cv a {
+  text-decoration: underline;
+}
+
+.site .cv time {
+  float: right;
+}
+
+.site .skip {
+  position: fixed;
+  left: 12px;
+  top: -100px;
+  z-index: 10;
+  padding: 10px;
+  background: var(--paper);
+}
+
+.site .skip:focus {
+  top: 4px;
+}
+
+.site #contact em {
+  color: inherit;
+}
+
+.site .controls {
+  justify-self: end;
+  padding-right: 120px;
+}
+
+.site .theme {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+/* 2D/3D court (app/page.tsx). Stays mounted across views, so it sits outside
+   .site; here it lines up with the header instead of the window corner. */
+.court-toggle {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  z-index: 50;
+  /* globals.css animates every property; without this the toggle trails
+     behind the header while the window is resized */
+  transition: none;
+}
+
+body:has(.site) .court-toggle {
+  top: 9px;
+  /* --z is the large-screen zoom (below); viewport units ignore it */
+  right: calc(max(5.35vw, (100vw - 1080px * var(--z, 1)) / 2) / var(--z, 1) - 14px);
+}
+
+/* Pole sits on the tower roof: centre of the image, 79% up from the bottom */
+.site .quad-flag {
+  position: absolute;
+  bottom: 79%;
+  left: calc(50% - 1%);
+  width: 13%;
+}
+
+.site .tree {
+  position: absolute;
+  bottom: 0;
+  z-index: 1;
+}
+
+.site .tree-back {
+  left: -17%;
+  width: 22%;
+}
+
+.site .tree-front {
+  left: -30%;
+  width: 28%;
+}
+
+.site .flag {
+  position: absolute;
+  bottom: 0;
+  width: 35%;
+  z-index: 1;
+}
+
+/* same on-screen size as the Australian flag at the Opera House */
+.site .flag-ph {
+  right: -18.5%;
+  width: 17.5%;
+}
+
+/* JB Hi-Fi sale: tags pop out one after another, balloons drift up */
+.site .sale {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.site .tag {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  font: 700 clamp(10px, 1.15vw, 15px)/1 'Marker Felt', 'Comic Sans MS', Impact, sans-serif;
+  color: #e3262b;
+  background: #ffe100;
+  white-space: nowrap;
+  transform: scale(0) rotate(var(--turn));
+  transition: transform .25s cubic-bezier(.3, 1.6, .5, 1);
+}
+
+.site .burst {
+  width: 34%;
+  aspect-ratio: 1;
+  clip-path: polygon(50% 0, 61% 17%, 80% 8%, 79% 29%, 100% 32%, 86% 49%, 100% 67%, 79% 70%, 80% 92%, 61% 83%, 50% 100%, 39% 83%, 20% 92%, 21% 70%, 0 67%, 14% 49%, 0 32%, 21% 29%, 20% 8%, 39% 17%);
+}
+
+.site .card {
+  padding: .35em .5em;
+  font-size: clamp(13px, 1.6vw, 21px);
+  border: 2px solid #222;
+}
+
+.site .tag0 { --turn: -14deg; left: -14%; top: -22%; }
+.site .tag1 { --turn: 9deg; right: -10%; top: -14%; }
+.site .tag2 { --turn: 12deg; right: -18%; bottom: 8%; font-size: clamp(8px, .9vw, 12px); }
+.site .tag3 { --turn: -8deg; left: -10%; bottom: 14%; }
+
+.site .stop:hover .tag {
+  transform: scale(1) rotate(var(--turn));
+  animation: wobble 1.4s ease-in-out .4s infinite alternate;
+}
+
+.site .stop:hover .tag1 { transition-delay: .1s; }
+.site .stop:hover .tag2 { transition-delay: .2s; }
+.site .stop:hover .tag3 { transition-delay: .3s; }
+
+@keyframes wobble {
+  to { transform: scale(1.08) rotate(calc(var(--turn) * -.4)); }
+}
+
+.site .balloon {
+  position: absolute;
+  width: 13%;
+  z-index: -1;
+  aspect-ratio: 5 / 6;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff7a8, #ffd600 45%, #e6b800);
+  opacity: 0;
+}
+
+.site .balloon::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  height: 60%;
+  border-left: 1px solid #555;
+}
+
+/* outside the shopfront: either side and above the roof */
+.site .balloon0 { left: -22%; bottom: 0; }
+.site .balloon1 { left: 44%; bottom: 102%; width: 11%; }
+.site .balloon2 { right: -22%; bottom: 0; }
+
+.site .stop:hover .balloon {
+  animation: rise 3.2s ease-out infinite;
+}
+
+.site .stop:hover .balloon1 { animation-delay: .9s; }
+.site .stop:hover .balloon2 { animation-delay: 1.7s; }
+
+@keyframes rise {
+  0% { opacity: 0; transform: translateY(0); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate(6%, -170%); }
+}
+
+/* Circular Quay sits behind the Deloitte building and fades in on hover */
+.site .quay {
+  overflow: visible;
+  position: absolute;
+  /* water meets the road line (same offset as the bus) */
+  bottom: -17px;
+  left: -55%;
+  width: 210%;
+  z-index: -1;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .4s, transform .4s;
+}
+
+/* Quay Quarter Tower: stretched a touch taller than its picture */
+.site #stop3 .art img {
+  aspect-ratio: 540 / 1200;
+  object-fit: fill;
+}
+
+/* the lawns and the mall are sized to their (wider) landmarks */
+.site .scene-usyd {
+  left: -22%;
+  width: 144%;
+}
+
+.site .scene-jb {
+  left: -40%;
+  width: 180%;
+}
+
+.site .stop:hover .quay {
+  opacity: 1;
+  transform: none;
+}
+
+.site .flag {
+  overflow: visible;
+}
+
+.site .rays {
+  transform-box: view-box;
+  transform-origin: 9.5px 15px;
+  transform: scale(0);
+  opacity: 0;
+  transition: transform .5s cubic-bezier(.3, 1.4, .5, 1), opacity .3s;
+}
+
+.site .stop:hover .rays {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.site .stop:hover .beams {
+  animation: phase 2.4s ease-in-out .4s infinite alternate;
+}
+
+.site .stop:hover .beams1 {
+  animation-delay: 1.6s;
+}
+
+@keyframes phase {
+  from { opacity: 1; }
+  to { opacity: .15; }
+}
+
+/* Parked out of sight until the landmark is hovered, then it drives across. */
+.site .bus {
+  position: absolute;
+  /* wheels on top of the road line (the line is 4px, centred on the stop's
+     bottom edge); above the dot, which has z-index 1 */
+  bottom: 2px;
+  left: 0;
+  width: 26%;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  overflow: visible; /* let the smoke drift out behind */
+}
+
+/* Exhaust smoke from the shuttle and the jeepney */
+.site .puff {
+  fill: #8c8c8c;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.site .stop:is(:hover, [aria-expanded=true]) .puff {
+  animation: puff 1.5s ease-out infinite;
+}
+
+.site .stop:is(:hover, [aria-expanded=true]) .puff1 { animation-delay: .5s; }
+.site .stop:is(:hover, [aria-expanded=true]) .puff2 { animation-delay: 1s; }
+
+@keyframes puff {
+  0% { opacity: .95; transform: translate(0, 0) scale(.5); }
+  100% { opacity: 0; transform: translate(-9px, -7px) scale(2.8); }
+}
+
+/* The parked ferry keeps bobbing on the water */
+.site .stop[aria-expanded=true]:not(:hover) .ferry {
+  animation: bob 1.6s ease-in-out infinite alternate;
+}
+
+/* Selected but not hovered: parked off to the left of the landmark */
+.site .stop[aria-expanded=true] .bus {
+  opacity: 1;
+  left: -22%;
+}
+
+.site .stop[aria-expanded=true] .bus-nsw { left: -35%; }
+.site .stop[aria-expanded=true] .jeepney { left: -45%; }
+.site .stop[aria-expanded=true] .ferry { left: -50%; }
+
+/* Circular Quay stays behind Deloitte while it is selected */
+.site .stop[aria-expanded=true] .quay {
+  opacity: 1;
+  transform: none;
+}
+
+.site .stop:hover .bus {
+  animation: bus 9s linear infinite;
+}
+
+/* Longer route: from just left of JB Hi-Fi along the road to PwC */
+.site .bus-nsw {
+  /* same height as the orange shuttle at the University of Sydney */
+  width: 54%;
+}
+
+.site .stop:hover .bus-nsw {
+  animation: bus-nsw 11s linear infinite;
+}
+
+@keyframes bus-nsw {
+  0% { left: -45%; opacity: 0; }
+  8% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { left: 205%; opacity: 0; }
+}
+
+/* Jeepney: same height as the other buses, from left of PwC towards Deloitte */
+.site .jeepney {
+  width: 57%;
+}
+
+.site .stop:hover .jeepney {
+  animation: jeepney 10s linear infinite;
+}
+
+@keyframes jeepney {
+  0% { left: -70%; opacity: 0; }
+  8% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { left: 230%; opacity: 0; }
+}
+
+/* Ferry: same height as the other vehicles, sailing across the harbour past
+   Deloitte and bobbing gently on the water */
+.site .ferry {
+  width: 70%;
+}
+
+.site .stop:hover .ferry {
+  animation: ferry 12s linear infinite, bob 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes ferry {
+  0% { left: -90%; opacity: 0; }
+  8% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { left: 125%; opacity: 0; }
+}
+
+@keyframes bob {
+  from { transform: translateY(0) rotate(-.6deg); }
+  to { transform: translateY(-1.5px) rotate(.6deg); }
+}
+
+@keyframes bus {
+  0% { left: -28%; opacity: 0; }
+  8% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { left: 102%; opacity: 0; }
+}
+
+@media (max-width:920px) {
+  .site .frame {
+    grid-template-columns: 52% 43%;
+  }
+  .site .links {
+    gap: 14px;
+  }
+  .site .inline {
+    font-size: 14px;
+  }
+  .site .primary {
+    padding: 0 14px;
+  }
+  .site .info {
+    font-size: 13px;
+  }
+  .site .info time {
+    font-size: 12px;
+  }
+  .site h1 {
+    margin: 10px 0 18px;
+  }
+  .site .links {
+    margin-top: 20px;
+  }
+  .site figure img {
+    aspect-ratio: 6/5;
+  }
+}
+
+@media (max-width:760px) {
+  /* No room beside the building on phones, and no hover to start the bus */
+  .site .tree,
+  .site .bus,
+  .site .flag,
+  .site .quay,
+  .site .sale {
+    display: none;
+  }
+  body:has(.site) .court-toggle {
+    top: -4px;
+    transform: scale(.85);
+    transform-origin: right center;
+  }
+  .site .controls {
+    padding-right: 100px;
+  }
+  :root {
+    --bar: 102px;
+  }
+  .site .top {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 57px 44px;
+  }
+  .site .brand {
+    font-size: 25px;
+  }
+  .site nav {
+    grid-row: 2;
+    grid-column: 1/-1;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .site .frame {
+    grid-template-columns: 1fr;
+    padding: 34px 5%;
+    gap: 28px;
+  }
+  .site h1 {
+    font-size: clamp(36px,10.4vw,60px);
+  }
+  .site .intro {
+    max-width: 100%;
+    font-size: 17px;
+  }
+  .site figure img {
+    aspect-ratio: 3/2;
+  }
+  .site figure {
+    width: 100%;
+  }
+  .site .links {
+    gap: clamp(10px,4vw,24px);
+  }
+  .site .inline {
+    gap: 6px;
+  }
+  .site .primary {
+    padding: 0 11px;
+  }
+  .site .ico {
+    width: 17px;
+    height: 17px;
+  }
+  .site #journey {
+    padding-top: 36px;
+  }
+  .site #journey h2 {
+    margin-bottom: 32px;
+  }
+  .site .road {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0 0 0 24px;
+  }
+  .site .road:after {
+    inset: 0 auto 0 5px;
+    width: 4px;
+    height: auto;
+  }
+  .site .stop {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 37%;
+    align-items: center;
+    text-align: left;
+    gap: 8px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--rule);
+    min-height: 124px;
+  }
+  .site .stop:last-child {
+    border: 0;
+  }
+  .site .stop:after {
+    left: -17px;
+    bottom: 50%;
+    transform: translate(-50%,50%);
+  }
+  .site .info {
+    position: static;
+    transform: none;
+    white-space: normal;
+    padding: 0;
+    grid-row: 1;
+    grid-column: 1;
+  }
+  .site .info strong {
+    font-size: 17px;
+    line-height: 1.15;
+  }
+  .site .art {
+    justify-self: center;
+    width: 100%;
+    max-width: var(--max);
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .site .columns {
+    display: block;
+  }
+  .site .road .story {
+    margin: 12px 0 18px;
+    border-left: 0;
+    border-bottom: 1px solid var(--rule);
+    padding: 0 4px 20px;
+  }
+  .site .road .story .meta {
+    padding-right: 35px;
+  }
+  .site .road .story p {
+    font-size: 16px;
+  }
+  .site .hint {
+    margin-top: 15px;
+  }
+  .site .story {
+    padding-left: 16px;
+    padding-right: 30px;
+  }
+  .site .close {
+    right: -6px;
+  }
+  .site summary {
+    grid-template-columns: 22px 1fr 18px;
+  }
+  .site .description {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .site .cv time {
+    float: none;
+    display: block;
+  }
+}
+
+@media (max-width:380px) {
+  .site .links {
+    gap: 10px;
+  }
+  .site .inline {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .site .primary {
+    padding-inline: 8px;
+  }
+  .site .info strong {
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  html:has(.site) {
+    scroll-behavior: auto;
+  }
+  .site * {
+    transition: none!important;
+  }
+  .site .stop:hover :is(.bus, .tag, .balloon, .beams, .puff) {
+    animation: none;
+  }
+}
+
+@media print {
+
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+  :root[data-theme],
+  :root {
+    --ink: #201416;
+    --paper: white;
+    --wine: #701d32;
+    --rule: #bbb;
+    color-scheme: light;
+  }
+  body:has(dialog[open]) {
+    overflow: visible;
+  }
+  body:has(dialog[open]) .site > :not(dialog),
+  .site .tools,
+  .site .hint,
+  .site header,
+  .site footer,
+  .court-toggle {
+    display: none!important;
+  }
+  .site dialog[open] {
+    position: static;
+    overflow: visible;
+    max-height: none;
+    width: 100%;
+    max-width: none;
+    border: 0;
+    margin: 0;
+  }
+  .site dialog::backdrop {
+    background: none;
+  }
+  body:has(dialog[open]) .site .cv time {
+    float: right;
+  }
+  html:has(dialog[open]) {
+    overflow: visible;
+  }
+  .site .cv {
+    padding: 0;
+    font-size: 10.5pt;
+    line-height: 1.36;
+  }
+  .site .cv h2 {
+    font-size: 24pt;
+  }
+  .site .cv h3 {
+    font-size: 15pt;
+    margin: 14px 0 6px;
+  }
+  .site .cv p {
+    margin-bottom: 8px;
+    break-inside: avoid;
+  }
+  .site .cv time {
+    float: right;
+    font-size: 9pt;
+  }
+}
+
+/* Large screens: scale the whole page up in steps so it fills 1440p,
+   ultrawide and 4K monitors instead of sitting in a small column. The
+   height checks keep short-but-wide (ultrawide) screens from over-scaling. */
+@media (min-width:1600px) and (min-height:850px) {
+  html:has(.site) { zoom: 1.12; --z: 1.12; }
+}
+@media (min-width:1900px) and (min-height:1000px) {
+  html:has(.site) { zoom: 1.25; --z: 1.25; }
+}
+@media (min-width:2400px) and (min-height:1300px) {
+  html:has(.site) { zoom: 1.6; --z: 1.6; }
+}
+@media (min-width:3600px) and (min-height:1900px) {
+  html:has(.site) { zoom: 2.2; --z: 2.2; }
+}
+
+/* ---------- hover effects ---------- */
+
+/* Photo print: lifts, tilts towards the mouse (HeroPhoto sets --rx/--ry)
+   and catches a soft glare where the mouse is (--gx/--gy). */
+.site figure.print {
+  position: relative;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .5s cubic-bezier(.2, .7, .2, 1), box-shadow .4s;
+  will-change: transform;
+}
+
+.site figure.print:hover {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px);
+  box-shadow: 0 2px 4px rgba(0,0,0,.08), 0 26px 50px -18px rgba(0,0,0,.4);
+  transition: transform .12s linear, box-shadow .4s;
+}
+
+.site figure.print:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 30%), rgba(255,255,255,.35), transparent 45%);
+  opacity: 0;
+  transition: opacity .4s;
+}
+
+.site figure.print:hover:after {
+  opacity: 1;
+}
+
+.site figure.print img {
+  transition: filter .4s;
+}
+
+.site figure.print:hover img {
+  filter: saturate(1.12) contrast(1.04);
+}
+
+.site figure.print .photo-meta i {
+  transition: transform .4s;
+}
+
+.site figure.print:hover .photo-meta i {
+  transform: scale(1.4);
+}
+
+/* "SYDNEY, AUSTRALIA" opens up */
+.site .meta {
+  transition: letter-spacing .4s;
+}
+
+.site .meta:hover {
+  letter-spacing: .14em;
+}
+
+/* italic words in headings tilt and get an underline sweep */
+.site :is(h1, h2) em {
+  display: inline-block;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 92% / 0 2px;
+  transition: transform .35s cubic-bezier(.3, 1.5, .5, 1), background-size .4s;
+}
+
+.site :is(h1, h2):hover em {
+  transform: rotate(-3deg) translateY(-2px);
+  background-size: 100% 2px;
+}
+
+/* intro: marker sweep under the key phrases */
+.site .intro .hl {
+  background: linear-gradient(color-mix(in srgb, var(--wine) 22%, transparent), color-mix(in srgb, var(--wine) 22%, transparent)) no-repeat 0 88% / 0 40%;
+  transition: background-size .5s ease;
+}
+
+.site .intro:hover .hl {
+  background-size: 100% 40%;
+}
+
+.site .intro:hover .hl:nth-child(2) { transition-delay: .08s; }
+.site .intro:hover .hl:nth-child(3) { transition-delay: .16s; }
+.site .intro:hover .hl:nth-child(4) { transition-delay: .24s; }
+
+/* project titles slide over a touch */
+.site summary strong {
+  display: inline-block;
+  transition: transform .3s ease, color .3s;
+}
+
+.site summary:hover strong {
+  transform: translateX(6px);
+}
+
+/* journey names and captions pick up the accent colour */
+.site .info strong {
+  transition: color .25s;
+}
+
+.site .stop:hover .info strong {
+  color: var(--wine);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site figure.print,
+  .site figure.print:hover,
+  .site :is(h1, h2):hover em,
+  .site summary:hover strong {
+    transform: none;
+  }
+}

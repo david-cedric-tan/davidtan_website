@@ -1,0 +1,198 @@
+/* 3D header, styled after the 2D header in BarebonesView.css */
+.nav3d {
+  --paper: #f6f1e6;
+  --ink: #38151a;
+  --wine: #942e45;
+  --rule: #d5c7b8;
+  --soft: #72504d;
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 40;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
+  font: 17px/1.55 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+:root[data-theme=night] .nav3d {
+  --paper: #561525;
+  --ink: #f6f1e6;
+  --wine: #ffc6ad;
+  --soft: #e8c9bd;
+  --rule: #90535e;
+}
+
+.nav3d-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 83px;
+  /* right padding leaves room for the 2D/3D court toggle */
+  padding: 0 150px 0 clamp(20px, 5.35vw, 64px);
+}
+
+.nav3d-brand {
+  font: bold 28px/1 Baskerville, 'Baskerville Old Face', 'Times New Roman', serif;
+  letter-spacing: -.6px;
+}
+
+.nav3d nav {
+  display: flex;
+  gap: clamp(18px, 3vw, 46px);
+}
+
+.nav3d button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.nav3d nav button {
+  position: relative;
+  padding: 10px 0;
+}
+
+.nav3d nav button:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 5px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transition: transform .2s;
+}
+
+.nav3d nav button:hover,
+.nav3d nav button[aria-current] {
+  color: var(--wine);
+}
+
+.nav3d nav button:hover:after,
+.nav3d nav button[aria-current]:after {
+  transform: none;
+}
+
+.nav3d-camera {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav3d-eyebrow,
+.nav3d-camera button {
+  font: 12px/1 Menlo, Consolas, monospace;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.nav3d-eyebrow {
+  color: var(--wine);
+  margin-right: 4px;
+}
+
+.nav3d-camera button {
+  padding: 7px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  color: var(--soft);
+}
+
+.nav3d-camera button:hover {
+  color: var(--wine);
+  border-color: var(--wine);
+}
+
+@media (max-width: 900px) {
+  .nav3d-eyebrow {
+    display: none;
+  }
+}
+
+/* phones: name on the first row beside the toggle, links on a second row;
+   the camera buttons don't fit */
+@media (max-width: 700px) {
+  .nav3d-bar {
+    grid-template-columns: 1fr;
+    grid-template-rows: 66px auto;
+    height: auto;
+    padding: 0 16px 8px;
+  }
+  .nav3d-brand {
+    font-size: 24px;
+    white-space: nowrap;
+  }
+  .nav3d nav {
+    gap: 22px;
+    font-size: 15px;
+  }
+  .nav3d nav button {
+    padding: 6px 0;
+  }
+  .nav3d-camera {
+    display: none;
+  }
+}
+
+/* Side panel (InfoPanel.tsx) in the same cream and wine style. It opens
+   below the header so the court toggle never covers its close button. */
+.panel3d {
+  --paper: #f6f1e6;
+  --ink: #38151a;
+  --wine: #942e45;
+  --rule: #d5c7b8;
+  --soft: #72504d;
+  top: 84px;
+  bottom: 0;
+  background: color-mix(in srgb, var(--paper) 96%, transparent);
+  backdrop-filter: blur(8px);
+  border-left: 1px solid var(--rule);
+  color: var(--ink);
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+:root[data-theme=night] .panel3d {
+  --paper: #561525;
+  --ink: #f6f1e6;
+  --wine: #ffc6ad;
+  --soft: #e8c9bd;
+  --rule: #90535e;
+}
+
+.panel3d h2 {
+  font: 26px/1.1 Baskerville, 'Baskerville Old Face', 'Times New Roman', serif;
+  color: var(--ink);
+}
+
+.panel3d .text-white,
+.panel3d h4 {
+  color: var(--ink);
+}
+
+.panel3d .text-david-gray {
+  color: var(--soft);
+}
+
+.panel3d .text-david-teal {
+  color: var(--wine);
+}
+
+.panel3d [class*="border-david"] {
+  border-color: var(--rule);
+}
+
+.panel3d [class*="bg-david"] {
+  background: color-mix(in srgb, var(--paper) 70%, #fff);
+}
+
+@media (max-width: 700px) {
+  .panel3d {
+    top: 102px;
+  }
+}
